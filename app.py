@@ -107,25 +107,40 @@ col4, col5 = st.columns(2)
 col4.metric("Điểm tổng kết", f"{sv['Tong_ket']:.2f}")
 col5.metric("Xếp loại", sv["Xep_loai"])
 
-# 9. VE BIEU DO DIEM TONG KET
-st.header("4. BIỂU ĐỒ ĐIỂM TỔNG KẾT")
+# 9. BIEU DO DIEM CUA SINH VIEN DUOC CHON
+st.header(f"4. BIỂU ĐỒ KẾT QUẢ HỌC TẬP - {ten_sv}")
 
-fig, ax = plt.subplots(figsize=(10, 6))
+ten_cot = ["Chuyên cần", "Giữa kỳ", "Cuối kỳ", "Tổng kết"]
 
-ax.barh(
-    df["Ho_ten"],
-    df["Tong_ket"],
-    color="cornflowerblue"
+diem = [
+    sv["Chuyen_can"],
+    sv["Giua_ky"],
+    sv["Cuoi_ky"],
+    sv["Tong_ket"]
+]
+
+fig, ax = plt.subplots(figsize=(9, 5))
+
+bars = ax.bar(
+    ten_cot,
+    diem,
+    color="cornflowerblue",
+    width=0.5
 )
 
-ax.set_title("ĐIỂM TỔNG KẾT CỦA 10 SINH VIÊN")
-ax.set_xlabel("Điểm tổng kết")
-ax.set_ylabel("Họ tên sinh viên")
-ax.set_xlim(0, 10)
-ax.grid(axis="x", linestyle="--", alpha=0.5)
+ax.set_title(f"ĐIỂM CỦA SINH VIÊN {ten_sv.upper()}")
+ax.set_ylabel("Điểm số")
+ax.set_ylim(0, 10)
+ax.set_xlabel("Các thành phần điểm")
+ax.grid(axis="y", linestyle="--", alpha=0.5)
 
-for i, diem in enumerate(df["Tong_ket"]):
-    ax.text(diem + 0.05, i, str(diem), va="center")
+for bar, value in zip(bars, diem):
+    ax.text(
+        bar.get_x() + bar.get_width() / 2,
+        value + 0.15,
+        f"{value:.2f}",
+        ha="center"
+    )
 
 plt.tight_layout()
 st.pyplot(fig)
@@ -133,5 +148,5 @@ plt.close(fig)
 
 # 10. THONG TIN NGUOI THUC HIEN
 st.divider()
-st.caption("Người thực hiện: [NHẬP HỌ VÀ TÊN]")
-st.caption("MSSV: [NHẬP MÃ SỐ SINH VIÊN]")
+st.caption("Người thực hiện: [TRẦN NGUYỄN MINH ANH]")
+st.caption("MSSV: [051308011193]")
