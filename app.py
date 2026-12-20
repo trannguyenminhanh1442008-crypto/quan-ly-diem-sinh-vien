@@ -48,10 +48,8 @@ def xep_loai(diem):
 
 df["Xep_loai"] = df["Tong_ket"].apply(xep_loai)
 
-# 6. HIEN THI BANG DIEM
+# 6. BANG DIEM SINH VIEN DUOC CHON
 st.header("1. BẢNG ĐIỂM SINH VIÊN")
-
-# Chon sinh vien de tra cuu
 ten_sv = st.selectbox(
     "Chọn sinh viên muốn xem:",
     df["Ho_ten"]
@@ -64,6 +62,12 @@ bang_diem = pd.DataFrame([sv]).rename(columns={
     "Cuoi_ky": "Cuối kỳ",
     "Tong_ket": "Tổng kết",
     "Xep_loai": "Xếp loại"
+})
+st.dataframe(
+    bang_diem,
+    use_container_width=True,
+    hide_index=True
+)
 # 7. THONG KE KET QUA HOC TAP
 st.header("2. THỐNG KÊ KẾT QUẢ HỌC TẬP")
 
@@ -82,15 +86,8 @@ col4.metric("Số sinh viên đạt", f"{so_sv_dat}/10")
 st.write(f"Sinh viên có điểm cao nhất: **{sv_max['Ho_ten']}**")
 st.write(f"Sinh viên có điểm thấp nhất: **{sv_min['Ho_ten']}**")
 
-# 8. CHON VA TRA CUU SINH VIEN
-st.header("3. TRA CỨU ĐIỂM SINH VIÊN")
-
-ten_sv = st.selectbox(
-    "Chọn sinh viên:",
-    df["Ho_ten"]
-)
-
-sv = df[df["Ho_ten"] == ten_sv].iloc[0]
+# 8. THONG TIN CHI TIET SINH VIEN
+st.header("3. THÔNG TIN CHI TIẾT SINH VIÊN")
 
 st.subheader(f"Kết quả học tập: {ten_sv}")
 
