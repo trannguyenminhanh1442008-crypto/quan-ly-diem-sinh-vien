@@ -37,4 +37,4 @@ def xep_loai(diem):
 df["Xep_loai"] = df["Tong_ket"].apply(xep_loai)
 
 #6. HIỂN THỊ BẢNG ĐIỂM
-display(df)
+st.dataframe(df, use_container_width=True)
