@@ -1,7 +1,7 @@
 #1. KHAI BÁO THƯ VIỆN
 import pandas as pd
 import matplotlib.pyplot as plt
-
+import streamlit as st
 #2. TẠO DỮ LIỆU 10 SINH VIÊN
 data = {
     "Ho_ten": [
