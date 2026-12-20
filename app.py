@@ -1,8 +1,21 @@
-#1. KHAI BÁO THƯ VIỆN
+
+# 1. KHAI BAO THU VIEN
+import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
-import streamlit as st
-#2. TẠO DỮ LIỆU 10 SINH VIÊN
+
+# 2. CAU HINH TRANG WEB
+st.set_page_config(
+    page_title="Quan ly diem sinh vien",
+    page_icon="📚",
+    layout="wide"
+)
+
+st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
+st.write("Ứng dụng quản lý kết quả học tập của sinh viên")
+st.divider()
+
+# 3. TAO DU LIEU 10 SINH VIEN
 data = {
     "Ho_ten": [
         "An", "Bình", "Chi", "Dũng", "Hà",
@@ -13,17 +26,16 @@ data = {
     "Cuoi_ky": [8, 9, 8, 9, 8, 7, 9, 8, 8, 9]
 }
 
-#3. TẠO DATAFRAME
 df = pd.DataFrame(data)
 
-#4. TÍNH ĐIỂM TỔNG KẾT
+# 4. TINH DIEM TONG KET
 df["Tong_ket"] = (
     0.2 * df["Chuyen_can"]
     + 0.3 * df["Giua_ky"]
     + 0.5 * df["Cuoi_ky"]
 ).round(2)
 
-#5. XẾP LOẠI SINH VIÊN
+# 5. XEP LOAI SINH VIEN
 def xep_loai(diem):
     if diem >= 8.5:
         return "Giỏi"
@@ -36,5 +48,90 @@ def xep_loai(diem):
 
 df["Xep_loai"] = df["Tong_ket"].apply(xep_loai)
 
-#6. HIỂN THỊ BẢNG ĐIỂM
-st.dataframe(df, use_container_width=True)
+# 6. HIEN THI BANG DIEM
+st.header("1. BẢNG ĐIỂM SINH VIÊN")
+
+bang_diem = df.rename(columns={
+    "Ho_ten": "Họ tên",
+    "Chuyen_can": "Chuyên cần",
+    "Giua_ky": "Giữa kỳ",
+    "Cuoi_ky": "Cuối kỳ",
+    "Tong_ket": "Tổng kết",
+    "Xep_loai": "Xếp loại"
+})
+
+st.dataframe(
+    bang_diem,
+    use_container_width=True,
+    hide_index=True
+)
+
+# 7. THONG KE KET QUA HOC TAP
+st.header("2. THỐNG KÊ KẾT QUẢ HỌC TẬP")
+
+diem_tb = df["Tong_ket"].mean()
+sv_max = df.loc[df["Tong_ket"].idxmax()]
+sv_min = df.loc[df["Tong_ket"].idxmin()]
+so_sv_dat = (df["Tong_ket"] >= 5).sum()
+
+col1, col2, col3, col4 = st.columns(4)
+
+col1.metric("Điểm trung bình", f"{diem_tb:.2f}")
+col2.metric("Điểm cao nhất", f"{sv_max['Tong_ket']:.2f}")
+col3.metric("Điểm thấp nhất", f"{sv_min['Tong_ket']:.2f}")
+col4.metric("Số sinh viên đạt", f"{so_sv_dat}/10")
+
+st.write(f"Sinh viên có điểm cao nhất: **{sv_max['Ho_ten']}**")
+st.write(f"Sinh viên có điểm thấp nhất: **{sv_min['Ho_ten']}**")
+
+# 8. CHON VA TRA CUU SINH VIEN
+st.header("3. TRA CỨU ĐIỂM SINH VIÊN")
+
+ten_sv = st.selectbox(
+    "Chọn sinh viên:",
+    df["Ho_ten"]
+)
+
+sv = df[df["Ho_ten"] == ten_sv].iloc[0]
+
+st.subheader(f"Kết quả học tập: {ten_sv}")
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric("Chuyên cần", sv["Chuyen_can"])
+col2.metric("Giữa kỳ", sv["Giua_ky"])
+col3.metric("Cuối kỳ", sv["Cuoi_ky"])
+
+col4, col5 = st.columns(2)
+
+col4.metric("Điểm tổng kết", f"{sv['Tong_ket']:.2f}")
+col5.metric("Xếp loại", sv["Xep_loai"])
+
+# 9. VE BIEU DO DIEM TONG KET
+st.header("4. BIỂU ĐỒ ĐIỂM TỔNG KẾT")
+
+fig, ax = plt.subplots(figsize=(10, 6))
+
+ax.barh(
+    df["Ho_ten"],
+    df["Tong_ket"],
+    color="cornflowerblue"
+)
+
+ax.set_title("ĐIỂM TỔNG KẾT CỦA 10 SINH VIÊN")
+ax.set_xlabel("Điểm tổng kết")
+ax.set_ylabel("Họ tên sinh viên")
+ax.set_xlim(0, 10)
+ax.grid(axis="x", linestyle="--", alpha=0.5)
+
+for i, diem in enumerate(df["Tong_ket"]):
+    ax.text(diem + 0.05, i, str(diem), va="center")
+
+plt.tight_layout()
+st.pyplot(fig)
+plt.close(fig)
+
+# 10. THONG TIN NGUOI THUC HIEN
+st.divider()
+st.caption("Người thực hiện: [NHẬP HỌ VÀ TÊN]")
+st.caption("MSSV: [NHẬP MÃ SỐ SINH VIÊN]")
