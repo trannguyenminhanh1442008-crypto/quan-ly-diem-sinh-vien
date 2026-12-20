@@ -114,7 +114,7 @@ diem = [
     sv["Tong_ket"]
 ]
 
-fig, ax = plt.subplots(figsize=(9, 5))
+fig, ax = plt.subplots(figsize=(6, 3.5))
 
 bars = ax.bar(
     ten_cot,
@@ -138,7 +138,7 @@ for bar, value in zip(bars, diem):
     )
 
 plt.tight_layout()
-st.pyplot(fig)
+st.pyplot(fig, use_container_width=False)
 plt.close(fig)
 
 # 10. THONG TIN NGUOI THUC HIEN
