@@ -51,21 +51,19 @@ df["Xep_loai"] = df["Tong_ket"].apply(xep_loai)
 # 6. HIEN THI BANG DIEM
 st.header("1. BẢNG ĐIỂM SINH VIÊN")
 
-bang_diem = df.rename(columns={
+# Chon sinh vien de tra cuu
+ten_sv = st.selectbox(
+    "Chọn sinh viên muốn xem:",
+    df["Ho_ten"]
+)
+sv = df[df["Ho_ten"] == ten_sv].iloc[0]
+bang_diem = pd.DataFrame([sv]).rename(columns={
     "Ho_ten": "Họ tên",
     "Chuyen_can": "Chuyên cần",
     "Giua_ky": "Giữa kỳ",
     "Cuoi_ky": "Cuối kỳ",
     "Tong_ket": "Tổng kết",
     "Xep_loai": "Xếp loại"
-})
-
-st.dataframe(
-    bang_diem,
-    use_container_width=True,
-    hide_index=True
-)
-
 # 7. THONG KE KET QUA HOC TAP
 st.header("2. THỐNG KÊ KẾT QUẢ HỌC TẬP")
 
